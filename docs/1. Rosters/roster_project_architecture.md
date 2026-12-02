@@ -1,7 +1,10 @@
-In this project, MLB-StatsAPI serves as the extraction point for various Modules.
+## Processing Overview
+
+In this project, we use MLB-StatsAPI as an endpoint service to provide raw baseball data and statistics into both structured, semi-structured and unstructured data stores for retrieval and analysis of near real time and historical data scenarios that can be structured by the end user.
+
 To read more on the API:  https://github.com/toddrob99/MLB-StatsAPI/wiki
 
-The first module is called Roster Rooters and is designed to keep track of the current active rosters (25/26) of all the teams as they change on a daily basis. The data pulled from the API is formatted in JSON files that are updated on a daily basis per team. The json files are pulled daily via a python script that processes an entry per player into a Postgres table called roster_snapshots and is built as such:
+The first module is an automatic download of the current 40Man and Active rosters (25/26) for all the teams as they change on a daily basis. The data pulled from the API is formatted in JSON files that are updated on a daily basis per team. The json files are pulled daily via a python script that processes an entry per player into a Postgres table called roster_snapshots and is built as such:
 
 ```sql
 CREATE TABLE IF NOT EXISTS roster_snapshots (
@@ -18,9 +21,9 @@ CREATE TABLE IF NOT EXISTS roster_snapshots (
 
 If you already are running a Postgres server then you will want to create a database in order to house the tables.
 
-For the puposes of this repo, I created a database calling it 'mlb' and used the default username (postgres)
+For the puposes of this repo, I created a database calling it 'mlb' and another called mlb_dev. The use of a dev and production database paradigm is fairly common as a means of maintaining a test and production environment. 
 
-You will need to add your particular database name and user,port,host,password into your .env file or create them in your OS Context by whatever means your OS allows environment variables to be instantiated. 
+You will need to add your particular database name or names  and user,port,host,password into your .env file or create them in your OS Context by whatever means your OS allows environment variables to be instantiated. 
 
 The python programs will read the .env file in the project root for the database connection if the operating system environment variable of the same name are not instantiated. So populate the Postgres info  with your particular setup information. 
 
