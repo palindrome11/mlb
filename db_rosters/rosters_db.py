@@ -13,7 +13,7 @@ def upsert_roster_snapshot_data(roster):
     VALUES
         (%(snapshot_date)s, %(team_id)s, %(player_id)s,
         %(player_name)s, %(position)s, %(status)s)
-    ON CONFLICT (snapshot_date, team_id, player_id) DO UPDATE SET
+    ON CONFLICT (snapshot_date, team_id, roster_type, player_id) DO UPDATE SET
         player_name = EXCLUDED.player_name,
         position    = EXCLUDED.position,
         status      = EXCLUDED.status,
