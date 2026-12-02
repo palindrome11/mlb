@@ -1,3 +1,5 @@
 psycopg2-binary
 MLB-StatsAPI
 python-dotenv
+streamlit
+pandas
